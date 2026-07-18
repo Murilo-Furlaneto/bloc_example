@@ -1,10 +1,10 @@
 import 'dart:convert';
+import 'package:bloc_example/utils/log/app_logger.dart';
 import 'package:http/http.dart' as http;
 import 'package:bloc_example/model/products.dart';
-import 'package:logger/logger.dart';
 
 class ProductRepository {
-  final Logger _logger = Logger();
+  final AppLogger _logger = AppLogger();
   final String _baseUrl = 'https://jsonlint.com/datasets/mock-products.json';
 
   Future<List<Products>> fetchProducts() async {
@@ -26,8 +26,8 @@ class ProductRepository {
       _logger.e('Failed to load products. Status code: ${response.statusCode}');
 
       throw Exception('Failed to load products');
-    } catch (e) {
-      _logger.e('Error fetching products: $e');
+    } catch (e,s) {
+      _logger.e('Error fetching products',e,s);
       rethrow;
     }
   }

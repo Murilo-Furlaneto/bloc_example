@@ -3,11 +3,11 @@ import 'package:bloc_example/model/json_placeholder_comments.dart';
 import 'package:bloc_example/model/json_placeholder_posts.dart';
 import 'package:bloc_example/model/json_placeholder_todo.dart';
 import 'package:bloc_example/model/json_placeholder_user.dart';
+import 'package:bloc_example/utils/log/app_logger.dart';
 import 'package:http/http.dart' as http;
-import 'package:logger/logger.dart';
 
 class JsonPlaceholderRepository {
-  final Logger _logger = Logger();
+  final AppLogger _logger = AppLogger();
   final String _urlBase = 'https://jsonplaceholder.typicode.com';
   final String _todos = '/todos';
   final String _users = '/users';
@@ -25,8 +25,8 @@ class JsonPlaceholderRepository {
       }
       _logger.e('Failed to load todos. Status code: ${response.statusCode}');
       throw Exception('Failed to load todos');
-    } catch (e) {
-      _logger.e('Error fetching todos: $e');
+    } catch (e,s) {
+      _logger.e('Error fetching todos', e, s);
       rethrow;
     }
   }
@@ -43,8 +43,8 @@ class JsonPlaceholderRepository {
       }
       _logger.e('Failed to load posts. Status code: ${response.statusCode}');
       throw Exception('Failed to load posts');
-    } catch (e) {
-      _logger.e('Error fetching posts: $e');
+    } catch (e,s) {
+      _logger.e('Error fetching posts' ,e,s);
       rethrow;
     }
   }
@@ -60,8 +60,8 @@ class JsonPlaceholderRepository {
       }
       _logger.e('Failed to load users. Status code: ${response.statusCode}');
       throw Exception('Failed to load users');
-    } catch (e) {
-      _logger.e('Error fetching users: $e');
+    } catch (e,s) {
+      _logger.e('Error fetching users',e,s);
       rethrow;
     }
   }
@@ -77,9 +77,30 @@ class JsonPlaceholderRepository {
       }
       _logger.e('Failed to load comments. Status code: ${response.statusCode}');
       throw Exception('Failed to load comments');
-    } catch (e) {
-      _logger.e('Error fetching comments: $e');
+    } catch (e,s) {
+      _logger.e('Error fetching comments',e,s);
       rethrow;
     }
   }
+
+  Future<List<JsonPlaceholderPosts>> searchPosts(String query) async {
+  final response = await http.get(Uri.parse('$_urlBase$_posts'));
+
+  if (response.statusCode != 200) {
+    throw Exception('Erro');
+  }
+
+  final List<dynamic> json = jsonDecode(response.body);
+
+  final posts =
+      json.map((e) => JsonPlaceholderPosts.fromMap(e)).toList();
+
+  final filtered = posts.where((post) {
+    return post.title.toLowerCase().contains(query.toLowerCase());
+  }).toList();
+
+  _logger.i('Encontrados ${filtered.length} posts');
+
+  return filtered;
+}
 }

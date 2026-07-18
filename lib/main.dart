@@ -1,6 +1,7 @@
 import 'package:bloc_example/bloc/cart_bloc.dart';
 import 'package:bloc_example/bloc/cart_event.dart';
 import 'package:bloc_example/bloc/counter_bloc.dart';
+import 'package:bloc_example/bloc/form_bloc.dart';
 import 'package:bloc_example/bloc/json_placeholder_bloc.dart';
 import 'package:bloc_example/bloc/json_placeholder_event.dart';
 import 'package:bloc_example/bloc/products_bloc.dart';
@@ -11,8 +12,10 @@ import 'package:bloc_example/cubit/counter_cubit.dart' hide CounterInitialState;
 import 'package:bloc_example/pages/cart_page.dart';
 import 'package:bloc_example/pages/counter_bloc_page.dart';
 import 'package:bloc_example/pages/counter_cubit_page.dart';
+import 'package:bloc_example/pages/form_page.dart';
 import 'package:bloc_example/pages/home_page.dart';
 import 'package:bloc_example/pages/json_placeholder_posts_page.dart';
+import 'package:bloc_example/pages/json_placeholder_posts_search_page.dart';
 import 'package:bloc_example/pages/json_placeholder_user_page.dart';
 import 'package:bloc_example/pages/login_page.dart';
 import 'package:bloc_example/pages/product_page.dart';
@@ -53,38 +56,39 @@ class MyApp extends StatelessWidget {
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
-              create: (_) => CartBloc()..add(const CartEventLoadCart()),
-            ),
+            create: (_) => CartBloc()..add(const CartEventLoadCart()),
+          ),
           BlocProvider(
-            create: (context) => UserBloc(authRepository: context.read<AuthRepository>()),
+            create: (context) =>
+                UserBloc(authRepository: context.read<AuthRepository>()),
           ),
         ],
         child: MaterialApp(
           title: 'Flutter Bloc',
           theme: ThemeData(primarySwatch: Colors.blue),
-        
+
           home: HomePage(),
-        
+
           routes: {
             '/bloc': (_) => BlocProvider(
               create: (_) => CounterBloc(CounterInitialState()),
               lazy: true,
-              child: const CounterBlocPage(),
+              child: CounterBlocPage(),
             ),
-        
+
             '/cubit': (_) => BlocProvider(
               create: (_) => CounterCubit(),
               lazy: true,
               child: const CounterCubitPage(),
             ),
-        
+
             '/task': (_) => BlocProvider(
               create: (context) =>
-                  TaskBloc(taskRepository: context.read<TaskRepository>()),
+                  TaskBloc(repo: context.read<TaskRepository>()),
               lazy: true,
-              child: const TaskPage(),
+              child: TaskPage(),
             ),
-        
+
             '/json_placeholder/posts': (_) => BlocProvider(
               create: (context) => JsonPlaceholderBloc(
                 repository: context.read<JsonPlaceholderRepository>(),
@@ -92,7 +96,7 @@ class MyApp extends StatelessWidget {
               lazy: true,
               child: const JsonPlaceholderPostsPage(),
             ),
-        
+
             '/json_placeholder/user': (_) => BlocProvider(
               create: (context) => JsonPlaceholderBloc(
                 repository: context.read<JsonPlaceholderRepository>(),
@@ -100,17 +104,28 @@ class MyApp extends StatelessWidget {
               lazy: true,
               child: const JsonPlaceholderUserPage(),
             ),
-        
+
             '/products': (_) => BlocProvider(
               create: (context) =>
                   ProductsBloc(repository: context.read<ProductRepository>())
                     ..add(const ProductsEvent.fetchProducts()),
               lazy: true,
               child: ProductsPage(),
-              
             ),
             '/cart': (_) => const CartPage(),
             '/login': (_) => const LoginPage(),
+            '/form': (_) => BlocProvider(
+              lazy: true,
+              create: (_) => FormBloc(),
+              child: const FormPage(),
+            ),
+            '/search_posts': (_) => BlocProvider(
+              create: (context) => JsonPlaceholderBloc(
+                repository: context.read<JsonPlaceholderRepository>(),
+              ),
+              lazy: true,
+              child: const JsonPlaceholderPostsSearchPage(),
+            ),
           },
         ),
       ),

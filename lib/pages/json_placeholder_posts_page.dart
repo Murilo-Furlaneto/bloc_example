@@ -1,7 +1,5 @@
 import 'package:bloc_example/bloc/json_placeholder_bloc.dart';
 import 'package:bloc_example/bloc/json_placeholder_state.dart';
-import 'package:bloc_example/model/json_placeholder_posts.dart';
-import 'package:bloc_example/model/json_placeholder_todo.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -12,32 +10,48 @@ class JsonPlaceholderPostsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Posts'), centerTitle: true),
-      body:
-          BlocSelector<
-            JsonPlaceholderBloc,
-            JsonPlaceholderState,
-            List<JsonPlaceholderPosts>
-          >(
-            selector: (state) {
-              return state.maybeWhen(
-                orElse: () => [],
-             loaded: (data) => data.whereType<JsonPlaceholderPosts>().toList(),
+      body: BlocListener<JsonPlaceholderBloc, JsonPlaceholderState>(
+        listenWhen: (previous, current) => current.maybeWhen(
+          orElse: () => false,
+          error: (_) => true,
+        ),
+        listener: (BuildContext context, state) {
+          state.maybeWhen(
+            error: (message) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('Error: $message')),
               );
             },
-            builder: (BuildContext context, List<JsonPlaceholderPosts> todos) {
-              return ListView.builder(
-                shrinkWrap: true,
-                itemCount: todos.length,
-                itemBuilder: (context, index) {
-                  final todo = todos[index];
-                  return ListTile(
-                    title: Text(todo.title),
-                    subtitle: Text('Body: ${todo.body}'),
-                  );
-                },
+            loaded: (data) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Posts loaded successfully!')),
               );
             },
-          ),
+            orElse: () {},
+          );
+        },
+        child: BlocBuilder<JsonPlaceholderBloc, JsonPlaceholderState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              loaded: (data) {
+                return ListView.builder(
+                  itemCount: data.length,
+                  itemBuilder: (context, index) {
+                    final post = data[index];
+                    return ListTile(
+                      title: Text(post.title),
+                      subtitle: Text(post.body),
+                    );
+                  },
+                );
+              },
+              error: (message) => Center(child: Text(message)),
+              orElse: () => const Center(child: Text('Nenhum dado')),
+            );
+          },
+        ),
+      ),
     );
   }
 }

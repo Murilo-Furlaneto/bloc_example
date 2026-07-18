@@ -83,6 +83,24 @@ class HomePage extends StatelessWidget {
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                 ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/form');
+                  },
+                  child: Text(
+                    'Form Page',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/search_posts');
+                  },
+                  child: Text(
+                    'Search Post Page',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ),
           ],
         ),
       ),

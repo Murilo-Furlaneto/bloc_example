@@ -1,19 +1,12 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class TaskModel extends Equatable {
-  final int id;
-  final String description;
-  final bool isDone;
+part 'task_model.freezed.dart';
 
-  const TaskModel({required this.description, required this.isDone, required this.id});
-
-  @override
-  List<Object> get props => [description, isDone, id];
-
-  TaskModel copyWith({String? description, bool? isDone, int? id}) {
-    return TaskModel(
-      description: description ?? this.description,
-      isDone: isDone ?? this.isDone, id: id ?? this.id,
-    );
-  }
+@freezed
+abstract class TaskModel with _$TaskModel {
+  const factory TaskModel({
+    required String id,
+    required String title,
+    @Default(false) bool isDone,
+  }) = _TaskModel;
 }

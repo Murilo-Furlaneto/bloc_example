@@ -1,4 +1,3 @@
-import 'package:bloc_example/model/json_placeholder_todo.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'json_placeholder_state.freezed.dart';

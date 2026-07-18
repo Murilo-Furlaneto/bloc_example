@@ -1,22 +1,11 @@
-import 'package:bloc_example/model/task_model.dart';
+import '../model/task_model.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-sealed class TaskState{}
+part 'task_state.freezed.dart';
 
-class TaskInitialState extends TaskState {
-   final List<TaskModel> tasks;
-  TaskInitialState(this.tasks);
-}
-
-class TaskStateLoading extends TaskState {}
-
-class TaskStateData extends TaskState {
-  final List<TaskModel> tasks;
-
-  TaskStateData(this.tasks);
-}
-
-class TaskStateError extends TaskState {
-  final String message;
-
-  TaskStateError(this.message);
+@freezed
+class TaskState with _$TaskState {
+  const factory TaskState.loading() = LoadingTaskState;
+  const factory TaskState.success(List<TaskModel> tasks) = SuccessTaskState;
+  const factory TaskState.error(String errorMessage) = ErrorTaskState;
 }

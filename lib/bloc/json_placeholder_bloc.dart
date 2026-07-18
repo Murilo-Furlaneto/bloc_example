@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:bloc_example/bloc/json_placeholder_event.dart';
 import 'package:bloc_example/bloc/json_placeholder_state.dart';
 import 'package:bloc_example/repository/json_placeholder_repository.dart';
@@ -12,10 +13,11 @@ class JsonPlaceholderBloc
   JsonPlaceholderBloc({
     required this.repository,
   }) : super(const JsonPlaceholderState.initial()) {
-    on<FetchPosts>(_onFetchPosts);
-    on<FetchUsers>(_onFetchUsers);
-    on<FetchComments>(_onFetchComments);
-    on<FetchTodos>(_onFetchTodos);
+    on<FetchPosts>(_onFetchPosts, transformer: restartable());
+    on<FetchUsers>(_onFetchUsers, transformer: restartable());
+    on<FetchComments>(_onFetchComments, transformer: restartable());
+    on<FetchTodos>(_onFetchTodos, transformer: restartable());
+    on<SearchPosts>(_onSearchPosts, transformer: restartable());
   }
 
   Future<void> _onFetchPosts(
@@ -66,6 +68,19 @@ class JsonPlaceholderBloc
       emit(JsonPlaceholderState.loaded(todos));
     } catch (e) {
       _logger.e('Error fetching todos: $e');
+      emit(JsonPlaceholderState.error(e.toString()));
+    }
+  }
+
+  Future<void> _onSearchPosts(
+      SearchPosts event, Emitter<JsonPlaceholderState> emit) async {
+    _logger.i('Searching posts with query: ${event.query}');
+    emit(const JsonPlaceholderState.loading());
+    try {
+      final searchResults = await repository.searchPosts(event.query);
+      emit(JsonPlaceholderState.loaded(searchResults));
+    } catch (e) {
+      _logger.e('Error searching posts: $e');
       emit(JsonPlaceholderState.error(e.toString()));
     }
   }

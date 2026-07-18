@@ -55,14 +55,15 @@ extension JsonPlaceholderEventPatterns on JsonPlaceholderEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchPosts value)?  fetchPosts,TResult Function( FetchUsers value)?  fetchUsers,TResult Function( FetchComments value)?  fetchComments,TResult Function( FetchTodos value)?  fetchTodos,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( FetchPosts value)?  fetchPosts,TResult Function( FetchUsers value)?  fetchUsers,TResult Function( FetchComments value)?  fetchComments,TResult Function( FetchTodos value)?  fetchTodos,TResult Function( SearchPosts value)?  searchPosts,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case FetchPosts() when fetchPosts != null:
 return fetchPosts(_that);case FetchUsers() when fetchUsers != null:
 return fetchUsers(_that);case FetchComments() when fetchComments != null:
 return fetchComments(_that);case FetchTodos() when fetchTodos != null:
-return fetchTodos(_that);case _:
+return fetchTodos(_that);case SearchPosts() when searchPosts != null:
+return searchPosts(_that);case _:
   return orElse();
 
 }
@@ -80,14 +81,15 @@ return fetchTodos(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchPosts value)  fetchPosts,required TResult Function( FetchUsers value)  fetchUsers,required TResult Function( FetchComments value)  fetchComments,required TResult Function( FetchTodos value)  fetchTodos,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( FetchPosts value)  fetchPosts,required TResult Function( FetchUsers value)  fetchUsers,required TResult Function( FetchComments value)  fetchComments,required TResult Function( FetchTodos value)  fetchTodos,required TResult Function( SearchPosts value)  searchPosts,}){
 final _that = this;
 switch (_that) {
 case FetchPosts():
 return fetchPosts(_that);case FetchUsers():
 return fetchUsers(_that);case FetchComments():
 return fetchComments(_that);case FetchTodos():
-return fetchTodos(_that);case _:
+return fetchTodos(_that);case SearchPosts():
+return searchPosts(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -104,14 +106,15 @@ return fetchTodos(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchPosts value)?  fetchPosts,TResult? Function( FetchUsers value)?  fetchUsers,TResult? Function( FetchComments value)?  fetchComments,TResult? Function( FetchTodos value)?  fetchTodos,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( FetchPosts value)?  fetchPosts,TResult? Function( FetchUsers value)?  fetchUsers,TResult? Function( FetchComments value)?  fetchComments,TResult? Function( FetchTodos value)?  fetchTodos,TResult? Function( SearchPosts value)?  searchPosts,}){
 final _that = this;
 switch (_that) {
 case FetchPosts() when fetchPosts != null:
 return fetchPosts(_that);case FetchUsers() when fetchUsers != null:
 return fetchUsers(_that);case FetchComments() when fetchComments != null:
 return fetchComments(_that);case FetchTodos() when fetchTodos != null:
-return fetchTodos(_that);case _:
+return fetchTodos(_that);case SearchPosts() when searchPosts != null:
+return searchPosts(_that);case _:
   return null;
 
 }
@@ -128,13 +131,14 @@ return fetchTodos(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetchPosts,TResult Function()?  fetchUsers,TResult Function()?  fetchComments,TResult Function()?  fetchTodos,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetchPosts,TResult Function()?  fetchUsers,TResult Function()?  fetchComments,TResult Function()?  fetchTodos,TResult Function( String query)?  searchPosts,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case FetchPosts() when fetchPosts != null:
 return fetchPosts();case FetchUsers() when fetchUsers != null:
 return fetchUsers();case FetchComments() when fetchComments != null:
 return fetchComments();case FetchTodos() when fetchTodos != null:
-return fetchTodos();case _:
+return fetchTodos();case SearchPosts() when searchPosts != null:
+return searchPosts(_that.query);case _:
   return orElse();
 
 }
@@ -152,13 +156,14 @@ return fetchTodos();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetchPosts,required TResult Function()  fetchUsers,required TResult Function()  fetchComments,required TResult Function()  fetchTodos,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetchPosts,required TResult Function()  fetchUsers,required TResult Function()  fetchComments,required TResult Function()  fetchTodos,required TResult Function( String query)  searchPosts,}) {final _that = this;
 switch (_that) {
 case FetchPosts():
 return fetchPosts();case FetchUsers():
 return fetchUsers();case FetchComments():
 return fetchComments();case FetchTodos():
-return fetchTodos();case _:
+return fetchTodos();case SearchPosts():
+return searchPosts(_that.query);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -175,13 +180,14 @@ return fetchTodos();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetchPosts,TResult? Function()?  fetchUsers,TResult? Function()?  fetchComments,TResult? Function()?  fetchTodos,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetchPosts,TResult? Function()?  fetchUsers,TResult? Function()?  fetchComments,TResult? Function()?  fetchTodos,TResult? Function( String query)?  searchPosts,}) {final _that = this;
 switch (_that) {
 case FetchPosts() when fetchPosts != null:
 return fetchPosts();case FetchUsers() when fetchUsers != null:
 return fetchUsers();case FetchComments() when fetchComments != null:
 return fetchComments();case FetchTodos() when fetchTodos != null:
-return fetchTodos();case _:
+return fetchTodos();case SearchPosts() when searchPosts != null:
+return searchPosts(_that.query);case _:
   return null;
 
 }
@@ -316,5 +322,71 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class SearchPosts implements JsonPlaceholderEvent {
+  const SearchPosts(this.query);
+  
+
+ final  String query;
+
+/// Create a copy of JsonPlaceholderEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SearchPostsCopyWith<SearchPosts> get copyWith => _$SearchPostsCopyWithImpl<SearchPosts>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SearchPosts&&(identical(other.query, query) || other.query == query));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,query);
+
+@override
+String toString() {
+  return 'JsonPlaceholderEvent.searchPosts(query: $query)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SearchPostsCopyWith<$Res> implements $JsonPlaceholderEventCopyWith<$Res> {
+  factory $SearchPostsCopyWith(SearchPosts value, $Res Function(SearchPosts) _then) = _$SearchPostsCopyWithImpl;
+@useResult
+$Res call({
+ String query
+});
+
+
+
+
+}
+/// @nodoc
+class _$SearchPostsCopyWithImpl<$Res>
+    implements $SearchPostsCopyWith<$Res> {
+  _$SearchPostsCopyWithImpl(this._self, this._then);
+
+  final SearchPosts _self;
+  final $Res Function(SearchPosts) _then;
+
+/// Create a copy of JsonPlaceholderEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? query = null,}) {
+  return _then(SearchPosts(
+null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
 
 // dart format on

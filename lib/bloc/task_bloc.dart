@@ -1,72 +1,60 @@
 import 'package:bloc_example/bloc/task_event.dart';
-import 'package:bloc_example/bloc/task_state.dart';
-import 'package:bloc_example/model/task_model.dart';
-import 'package:bloc_example/repository/task_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:logger/logger.dart';
+import '../model/task_model.dart';
+import '../repository/task_repository.dart';
+import 'task_state.dart';
 
 class TaskBloc extends Bloc<TaskEvent, TaskState> {
-  final TaskRepository taskRepository;
-  final Logger _logger = Logger();
+  final TaskRepository repo;
 
-  TaskBloc({required this.taskRepository})
-      : super(TaskInitialState([])) {
+  TaskBloc({required this.repo}) : super(const TaskState.loading()) {
     on<LoadTasksEvent>(_onLoadTasks);
-    on<AddnewTaskEvent>(_onAddTask);
+    on<AddNewTaskEvent>(_onAddNewTask);
     on<UpdateTaskEvent>(_onUpdateTask);
     on<RemoveTaskEvent>(_onRemoveTask);
   }
 
   Future<void> _onLoadTasks(LoadTasksEvent event, Emitter<TaskState> emit) async {
-    _logger.i('Loading tasks...');
-    emit(TaskStateLoading());
+    emit(const TaskState.loading());
     try {
-      final tasks = await taskRepository.loadTasks();
-      emit(TaskStateData(tasks));
+      final tasks = await repo.fetchTasks();
+      emit(TaskState.success(tasks));
     } catch (e) {
-      _logger.e('Error loading tasks: $e');
-      emit(TaskStateError(e.toString()));
+      emit(TaskState.error(e.toString()));
     }
   }
 
-  Future<void> _onAddTask(AddnewTaskEvent event, Emitter<TaskState> emit) async {
-    _logger.i('Adding task: ${event.description}');
+  Future<void> _onAddNewTask(AddNewTaskEvent event, Emitter<TaskState> emit) async {
     try {
-      final task = TaskModel(
-        id: DateTime.now().millisecondsSinceEpoch,
-        description: event.description,
-        isDone: false,
+      final newTask = TaskModel(
+        id: DateTime.now().toIso8601String(),
+        title: event.description,
       );
-      taskRepository.addTask(task);
-      final tasks = await taskRepository.loadTasks();
-      emit(TaskStateData(tasks));
+      await repo.addTask(newTask);
+      final tasks = await repo.fetchTasks();
+      emit(TaskState.success(tasks));
     } catch (e) {
-      _logger.e('Error adding task: $e');
-      emit(TaskStateError(e.toString()));
+      emit(TaskState.error(e.toString()));
     }
   }
 
   Future<void> _onUpdateTask(UpdateTaskEvent event, Emitter<TaskState> emit) async {
-    _logger.i('Updating task: ${event.task.id}');
     try {
-      taskRepository.updateTask(event.task);
-      final tasks = await taskRepository.loadTasks();
-      emit(TaskStateData(tasks));
+      await repo.updateTask(event.task);
+      final tasks = await repo.fetchTasks();
+      emit(TaskState.success(tasks));
     } catch (e) {
-      _logger.e('Error updating task: $e');
-      emit(TaskStateError(e.toString()));
+      emit(TaskState.error(e.toString()));
     }
   }
 
   Future<void> _onRemoveTask(RemoveTaskEvent event, Emitter<TaskState> emit) async {
-    _logger.i('Removing task: ${event.task.id}');
     try {
-      taskRepository.removeTask(event.task);
-      final tasks = await taskRepository.loadTasks();
-      emit(TaskStateData(tasks));
+      await repo.deleteTask(event.task.id);
+      final tasks = await repo.fetchTasks();
+      emit(TaskState.success(tasks));
     } catch (e) {
-      _logger.e('Error removing task: $e');
-      emit(TaskStateError(e.toString()));
+      emit(TaskState.error(e.toString()));
     }
   }
 }

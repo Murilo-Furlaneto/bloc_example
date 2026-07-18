@@ -1,23 +1,12 @@
 import 'package:bloc_example/model/task_model.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-sealed class TaskEvent {}
+part 'task_event.freezed.dart';
 
-class LoadTasksEvent extends TaskEvent {}
-
-class AddnewTaskEvent extends TaskEvent {
-  final String description;
-
-  AddnewTaskEvent(this.description);
-}
-
-class UpdateTaskEvent extends TaskEvent {
-  final TaskModel task;
-
-  UpdateTaskEvent(this.task);
-}
-
-class RemoveTaskEvent extends TaskEvent {
-  final TaskModel task;
-
-  RemoveTaskEvent(this.task);
+@freezed
+class TaskEvent with _$TaskEvent {
+  const factory TaskEvent.loadTasks() = LoadTasksEvent;
+  const factory TaskEvent.addNewTask(String description) = AddNewTaskEvent;
+  const factory TaskEvent.updateTask(TaskModel task) = UpdateTaskEvent;
+  const factory TaskEvent.removeTask(TaskModel task) = RemoveTaskEvent;
 }

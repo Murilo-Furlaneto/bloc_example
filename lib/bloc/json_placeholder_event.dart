@@ -8,4 +8,5 @@ abstract class JsonPlaceholderEvent with _$JsonPlaceholderEvent {
   const factory JsonPlaceholderEvent.fetchUsers() = FetchUsers;
   const factory JsonPlaceholderEvent.fetchComments() = FetchComments;
   const factory JsonPlaceholderEvent.fetchTodos() = FetchTodos;
+  const factory JsonPlaceholderEvent.searchPosts(String query) = SearchPosts;
 }

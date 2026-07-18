@@ -2,8 +2,6 @@ import 'dart:developer';
 
 import 'package:bloc_example/bloc/json_placeholder_bloc.dart';
 import 'package:bloc_example/bloc/json_placeholder_state.dart';
-import 'package:bloc_example/model/json_placeholder_posts.dart';
-import 'package:bloc_example/model/json_placeholder_todo.dart';
 import 'package:bloc_example/model/json_placeholder_user.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
