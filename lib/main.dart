@@ -7,6 +7,7 @@ import 'package:bloc_example/bloc/json_placeholder_event.dart';
 import 'package:bloc_example/bloc/products_bloc.dart';
 import 'package:bloc_example/bloc/products_event.dart';
 import 'package:bloc_example/bloc/task_bloc.dart';
+import 'package:bloc_example/bloc/task_event.dart';
 import 'package:bloc_example/bloc/user_bloc.dart';
 import 'package:bloc_example/cubit/counter_cubit.dart' hide CounterInitialState;
 import 'package:bloc_example/pages/cart_page.dart';
@@ -32,9 +33,8 @@ void main() {
 }
 
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
-  final repository = TaskRepository();
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +84,7 @@ class MyApp extends StatelessWidget {
 
             '/task': (_) => BlocProvider(
               create: (context) =>
-                  TaskBloc(repo: context.read<TaskRepository>()),
+                  TaskBloc(repo: context.read<TaskRepository>())..add(const TaskEvent.loadTasks()),
               lazy: true,
               child: TaskPage(),
             ),

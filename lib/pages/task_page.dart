@@ -3,100 +3,56 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/task_bloc.dart';
 import '../bloc/task_state.dart';
+import '../repository/task_repository.dart';
 
-class TaskPage extends StatelessWidget {
-  TaskPage({super.key});
+class TaskPage extends StatefulWidget {
+  const TaskPage({super.key});
 
+  @override
+  State<TaskPage> createState() => _TaskPageState();
+}
+
+class _TaskPageState extends State<TaskPage> {
   final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    super.dispose();
+    _controller.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Task Manager')),
+      appBar: AppBar(title: const Text('Task Manager Bugado')),
       body: BlocBuilder<TaskBloc, TaskState>(
+        bloc: context.read<TaskBloc>(),
         builder: (context, state) {
-          return Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _controller,
-                        decoration: const InputDecoration(
-                          hintText: 'Digite uma nova tarefa...',
-                          border: OutlineInputBorder(),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    IconButton(
-                      icon: const Icon(Icons.add),
-                      onPressed: () {
-                        if (_controller.text.isNotEmpty) {
-                          context
-                              .read<TaskBloc>()
-                              .add(AddNewTaskEvent(_controller.text));
-                          _controller.clear();
-                        }
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: state.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  success: (tasks) => tasks.isEmpty
-                      ? const Center(child: Text('Nenhuma tarefa encontrada.'))
-                      : ListView.builder(
-                          itemCount: tasks.length,
-                          itemBuilder: (context, index) {
-                            final task = tasks[index];
-                            return ListTile(
-                              leading: Checkbox(
-                                value: task.isDone,
-                                onChanged: (value) {
-                                  context.read<TaskBloc>().add(
-                                        UpdateTaskEvent(
-                                          task.copyWith(isDone: value ?? false),
-                                        ),
-                                      );
-                                },
-                              ),
-                              title: Text(
-                                task.title,
-                                style: TextStyle(
-                                  decoration: task.isDone
-                                      ? TextDecoration.lineThrough
-                                      : null,
-                                ),
-                              ),
-                              trailing: IconButton(
-                                icon: const Icon(Icons.delete, color: Colors.red),
-                                onPressed: () => context
-                                    .read<TaskBloc>()
-                                    .add(RemoveTaskEvent(task)),
-                              ),
-                            );
-                          },
-                        ),
-                  error: (errorMessage) => Center(
-                    child: Text(
-                      'Erro: $errorMessage',
-                      style: const TextStyle(color: Colors.red),
-                    ),
+          // Erro 1: UI decidindo lógica de loading
+          return state.when(
+            loading: () => Center(child: CircularProgressIndicator()),
+            error: (errorMessage) =>
+                Center(child: Text('Error: $errorMessage')),
+            success: (tasks) => ListView.builder(
+              itemCount: tasks.length,
+              itemBuilder: (context, index) {
+                final task = tasks[index];
+                return ListTile(
+                  title: Text(task.title),
+                  trailing: IconButton(
+                    icon: Icon(Icons.delete),
+                    onPressed: () =>
+                        context.read<TaskBloc>().add(RemoveTaskEvent(task)),
                   ),
-                ),
-              ),
-            ],
+                );
+              },
+            ),
           );
         },
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => context.read<TaskBloc>().add(const LoadTasksEvent()),
+        // Erro 5: UI sabe demais sobre a lógica de 'fetch'
+        onPressed: () => context.read<TaskBloc>().add(LoadTasksEvent()),
         child: const Icon(Icons.refresh),
       ),
     );

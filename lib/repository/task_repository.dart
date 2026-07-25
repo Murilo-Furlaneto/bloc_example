@@ -1,13 +1,36 @@
 import '../model/task_model.dart';
 
-// lib/repository/task_repository.dart
 class TaskRepository {
-  // Simulando um banco de dados na memória
-  final List<TaskModel> _tasks = [];
+  final List<TaskModel> _tasks = [
+    TaskModel(
+      id: '1',
+      title: 'Estudar Flutter',
+      isDone: false,
+    ),
+    TaskModel(
+      id: '2',
+      title: 'Implementar Bloc',
+      isDone: true,
+    ),
+    TaskModel(
+      id: '3',
+      title: 'Criar tela de tarefas',
+      isDone: false,
+    ),
+    TaskModel(
+      id: '4',
+      title: 'Adicionar persistência',
+      isDone: false,
+    ),
+    TaskModel(
+      id: '5',
+      title: 'Escrever testes',
+      isDone: true,
+    ),
+  ];
 
   Future<List<TaskModel>> fetchTasks() async {
     await Future.delayed(const Duration(milliseconds: 500));
-    // Retornamos uma CÓPIA da lista para garantir imutabilidade no Bloc
     return List.unmodifiable(_tasks);
   }
 
@@ -18,9 +41,11 @@ class TaskRepository {
   Future<void> deleteTask(String id) async {
     _tasks.removeWhere((t) => t.id == id);
   }
-  
+
   Future<void> updateTask(TaskModel task) async {
     final index = _tasks.indexWhere((t) => t.id == task.id);
-    if (index != -1) _tasks[index] = task;
+    if (index != -1) {
+      _tasks[index] = task;
+    }
   }
 }
