@@ -8,6 +8,7 @@ import 'package:bloc_example/bloc/products_bloc.dart';
 import 'package:bloc_example/bloc/products_event.dart';
 import 'package:bloc_example/bloc/task_bloc.dart';
 import 'package:bloc_example/bloc/task_event.dart';
+import 'package:bloc_example/bloc/theme_bloc.dart';
 import 'package:bloc_example/bloc/user_bloc.dart';
 import 'package:bloc_example/cubit/counter_cubit.dart' hide CounterInitialState;
 import 'package:bloc_example/pages/cart_page.dart';
@@ -21,38 +22,38 @@ import 'package:bloc_example/pages/json_placeholder_user_page.dart';
 import 'package:bloc_example/pages/login_page.dart';
 import 'package:bloc_example/pages/product_page.dart';
 import 'package:bloc_example/pages/task_page.dart';
+import 'package:bloc_example/pages/theme_page.dart';
 import 'package:bloc_example/repository/auth_repository.dart';
 import 'package:bloc_example/repository/json_placeholder_repository.dart';
 import 'package:bloc_example/repository/product_repository.dart';
 import 'package:bloc_example/repository/task_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:path_provider/path_provider.dart';
 
-void main() {
-  runApp(MyApp());
-}
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  HydratedBloc.storage = await HydratedStorage.build(
+    storageDirectory: HydratedStorageDirectory(
+      (await getApplicationDocumentsDirectory()).path,
+    ),
+  );
 
 
-  @override
-  Widget build(BuildContext context) {
-    return MultiRepositoryProvider(
+  runApp(
+    MultiRepositoryProvider(
       providers: [
         RepositoryProvider<JsonPlaceholderRepository>(
           create: (_) => JsonPlaceholderRepository(),
         ),
-
         RepositoryProvider<ProductRepository>(
           create: (_) => ProductRepository(),
         ),
-
         RepositoryProvider<TaskRepository>(create: (_) => TaskRepository()),
-
         RepositoryProvider<AuthRepository>(create: (_) => AuthRepository()),
       ],
-
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
@@ -62,14 +63,45 @@ class MyApp extends StatelessWidget {
             create: (context) =>
                 UserBloc(authRepository: context.read<AuthRepository>()),
           ),
+          BlocProvider(
+            create: (_) => ThemeBloc(),
+          ),
         ],
-        child: MaterialApp(
-          title: 'Flutter Bloc',
-          theme: ThemeData(primarySwatch: Colors.blue),
+        child: const MyApp(),
+      ),
+    ),
+  );
+}
 
-          home: HomePage(),
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
-          routes: {
+  @override
+  Widget build(BuildContext context) {
+    final isDarkMode = context.select(
+      (ThemeBloc bloc) => bloc.state.isDarkMode,
+    );
+    return MaterialApp(
+      title: 'Flutter Bloc',
+      home: HomePage(),
+      theme: ThemeData(
+        brightness: Brightness.light,
+        scaffoldBackgroundColor: Colors.white,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blue,
+          brightness: Brightness.light,
+        ),
+      ),
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: Colors.black,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.blue,
+          brightness: Brightness.dark,
+        ),
+      ),
+      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      routes: {
             '/bloc': (_) => BlocProvider(
               create: (_) => CounterBloc(CounterInitialState()),
               lazy: true,
@@ -126,9 +158,8 @@ class MyApp extends StatelessWidget {
               lazy: true,
               child: const JsonPlaceholderPostsSearchPage(),
             ),
+            '/theme': (_) => const ThemePage(),
           },
-        ),
-      ),
-    );
+        );
   }
 }

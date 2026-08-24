@@ -29,6 +29,14 @@ class ProductsPage extends StatelessWidget {
               return state.maybeWhen(
                 loaded: (data) => data,
                 orElse: () => [],
+                error: (error) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Erro: $error'),
+                    ),
+                  );
+                  return [];
+                }
               );
             },
             builder: (context, products) {

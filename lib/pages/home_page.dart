@@ -101,6 +101,15 @@ class HomePage extends StatelessWidget {
                     style: Theme.of(context).textTheme.headlineMedium,
                   ),
                 ),
+                TextButton(
+                  onPressed: () {
+                    Navigator.pushNamed(context, '/theme');
+                  },
+                  child: Text(
+                    'Theme Page',
+                    style: Theme.of(context).textTheme.headlineMedium,
+                  ),
+                ),
           ],
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:bloc_example/bloc/json_placeholder_event.dart';
 import 'package:bloc_example/bloc/json_placeholder_state.dart';
+import 'package:bloc_example/bloc/transformers/debounce_restartable.dart';
 import 'package:bloc_example/repository/json_placeholder_repository.dart';
 import 'package:logger/logger.dart';
 
@@ -17,7 +18,7 @@ class JsonPlaceholderBloc
     on<FetchUsers>(_onFetchUsers, transformer: restartable());
     on<FetchComments>(_onFetchComments, transformer: restartable());
     on<FetchTodos>(_onFetchTodos, transformer: restartable());
-    on<SearchPosts>(_onSearchPosts, transformer: restartable());
+    on<SearchPosts>(_onSearchPosts, transformer: debounceRestartable(Duration(milliseconds: 500)));
   }
 
   Future<void> _onFetchPosts(
