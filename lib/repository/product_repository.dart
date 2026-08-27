@@ -6,6 +6,7 @@ import 'package:bloc_example/model/products.dart';
 class ProductRepository {
   final AppLogger _logger = AppLogger();
   final String _baseUrl = 'https://jsonlint.com/datasets/mock-products.json';
+  final List<Products> _products = [];
 
   Future<List<Products>> fetchProducts() async {
     _logger.i('Fetching products from $_baseUrl');
@@ -19,7 +20,7 @@ class ProductRepository {
         final List<dynamic> productsJson = json['products'];
 
         _logger.i('Successfully fetched ${productsJson.length} products');
-
+        _products.addAll(productsJson.map((e) => Products.fromMap(e)).toList());
         return productsJson.map((e) => Products.fromMap(e)).toList();
       }
 
@@ -28,6 +29,18 @@ class ProductRepository {
       throw Exception('Failed to load products');
     } catch (e,s) {
       _logger.e('Error fetching products',e,s);
+      rethrow;
+    }
+  }
+
+  Future<List<Products>> searchProducts(String query) async {
+    _logger.i('Searching products with query: $query');
+    try{
+      final filteredProducts = _products.where((product) => product.name.toLowerCase().contains(query.toLowerCase())).toList();
+      _logger.i('Found ${filteredProducts.length} products matching the query');
+      return filteredProducts;
+    }catch(e,s){
+      _logger.e('Error searching products',e,s);
       rethrow;
     }
   }

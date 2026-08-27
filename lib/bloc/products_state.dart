@@ -9,4 +9,5 @@ abstract class ProductsState with _$ProductsState {
   const factory ProductsState.loading() = _Loading;
   const factory ProductsState.loaded(List<Products> data) = _Loaded;
   const factory ProductsState.error(String message) = _Error;
+
 }

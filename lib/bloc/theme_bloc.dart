@@ -1,4 +1,3 @@
-import 'package:bloc/bloc.dart';
 import 'package:bloc_example/bloc/theme_event.dart';
 import 'package:bloc_example/bloc/theme_state.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';

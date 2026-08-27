@@ -25,7 +25,7 @@ class CartPage extends StatelessWidget {
       body: BlocSelector<CartBloc, CartState, List<Products>>(
         selector: (state) {
           return state.maybeWhen(
-            loaded: (items) => items,
+            loaded: (items, totalPrice) => items,
             orElse: () => [],
           );
         },
@@ -127,10 +127,7 @@ class CartPage extends StatelessWidget {
                   child: BlocSelector<CartBloc, CartState, double>(
                     selector: (state) {
                       return state.maybeWhen(
-                        loaded: (items) => items.fold(
-                          0.0,
-                          (sum, item) => sum + item.price,
-                        ),
+                        loaded: (items, totalPrice) => totalPrice,
                         orElse: () => 0.0,
                       );
                     },

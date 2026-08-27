@@ -55,11 +55,12 @@ extension ProductsEventPatterns on ProductsEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ProductsEventFetchProducts value)?  fetchProducts,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ProductsEventFetchProducts value)?  fetchProducts,TResult Function( ProductsEventSearchProducts value)?  searchProducts,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case ProductsEventFetchProducts() when fetchProducts != null:
-return fetchProducts(_that);case _:
+return fetchProducts(_that);case ProductsEventSearchProducts() when searchProducts != null:
+return searchProducts(_that);case _:
   return orElse();
 
 }
@@ -77,11 +78,12 @@ return fetchProducts(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ProductsEventFetchProducts value)  fetchProducts,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ProductsEventFetchProducts value)  fetchProducts,required TResult Function( ProductsEventSearchProducts value)  searchProducts,}){
 final _that = this;
 switch (_that) {
 case ProductsEventFetchProducts():
-return fetchProducts(_that);case _:
+return fetchProducts(_that);case ProductsEventSearchProducts():
+return searchProducts(_that);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -98,11 +100,12 @@ return fetchProducts(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ProductsEventFetchProducts value)?  fetchProducts,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ProductsEventFetchProducts value)?  fetchProducts,TResult? Function( ProductsEventSearchProducts value)?  searchProducts,}){
 final _that = this;
 switch (_that) {
 case ProductsEventFetchProducts() when fetchProducts != null:
-return fetchProducts(_that);case _:
+return fetchProducts(_that);case ProductsEventSearchProducts() when searchProducts != null:
+return searchProducts(_that);case _:
   return null;
 
 }
@@ -119,10 +122,11 @@ return fetchProducts(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetchProducts,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  fetchProducts,TResult Function( String query)?  searchProducts,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ProductsEventFetchProducts() when fetchProducts != null:
-return fetchProducts();case _:
+return fetchProducts();case ProductsEventSearchProducts() when searchProducts != null:
+return searchProducts(_that.query);case _:
   return orElse();
 
 }
@@ -140,10 +144,11 @@ return fetchProducts();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetchProducts,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  fetchProducts,required TResult Function( String query)  searchProducts,}) {final _that = this;
 switch (_that) {
 case ProductsEventFetchProducts():
-return fetchProducts();case _:
+return fetchProducts();case ProductsEventSearchProducts():
+return searchProducts(_that.query);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -160,10 +165,11 @@ return fetchProducts();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetchProducts,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  fetchProducts,TResult? Function( String query)?  searchProducts,}) {final _that = this;
 switch (_that) {
 case ProductsEventFetchProducts() when fetchProducts != null:
-return fetchProducts();case _:
+return fetchProducts();case ProductsEventSearchProducts() when searchProducts != null:
+return searchProducts(_that.query);case _:
   return null;
 
 }
@@ -202,5 +208,71 @@ String toString() {
 
 
 
+
+/// @nodoc
+
+
+class ProductsEventSearchProducts implements ProductsEvent {
+  const ProductsEventSearchProducts(this.query);
+  
+
+ final  String query;
+
+/// Create a copy of ProductsEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ProductsEventSearchProductsCopyWith<ProductsEventSearchProducts> get copyWith => _$ProductsEventSearchProductsCopyWithImpl<ProductsEventSearchProducts>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductsEventSearchProducts&&(identical(other.query, query) || other.query == query));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,query);
+
+@override
+String toString() {
+  return 'ProductsEvent.searchProducts(query: $query)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ProductsEventSearchProductsCopyWith<$Res> implements $ProductsEventCopyWith<$Res> {
+  factory $ProductsEventSearchProductsCopyWith(ProductsEventSearchProducts value, $Res Function(ProductsEventSearchProducts) _then) = _$ProductsEventSearchProductsCopyWithImpl;
+@useResult
+$Res call({
+ String query
+});
+
+
+
+
+}
+/// @nodoc
+class _$ProductsEventSearchProductsCopyWithImpl<$Res>
+    implements $ProductsEventSearchProductsCopyWith<$Res> {
+  _$ProductsEventSearchProductsCopyWithImpl(this._self, this._then);
+
+  final ProductsEventSearchProducts _self;
+  final $Res Function(ProductsEventSearchProducts) _then;
+
+/// Create a copy of ProductsEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? query = null,}) {
+  return _then(ProductsEventSearchProducts(
+null == query ? _self.query : query // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
 
 // dart format on

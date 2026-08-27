@@ -21,7 +21,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     Emitter<CartState> emit,
   ) async {
     _logger.i('Loading cart');
-    emit(CartState.loaded(List.from(_products)));
+    emit(CartState.loaded(_getProducts(),getTotalPrice()));
   }
 
   Future<void> _addProduct(
@@ -30,7 +30,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   ) async {
     _logger.i('Adding product to cart: ${event.product.name}');
     _products.add(event.product);
-    emit(CartState.loaded(List.from(_products)));
+    emit(CartState.loaded(_getProducts(),getTotalPrice()));
   }
 
   Future<void> _removeProduct(
@@ -43,7 +43,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     if (index != -1) {
       _products.removeAt(index);
     }
-    emit(CartState.loaded(List.from(_products)));
+    emit(CartState.loaded(_getProducts(),getTotalPrice()));
   }
 
   Future<void> _clearCart(
@@ -52,7 +52,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   ) async {
     _logger.i('Clearing cart');
     _products.clear();
-    emit(const CartState.loaded([]));
+    emit(const CartState.loaded([], 0.0));
   }
 
   Future<void> _updateProduct(
@@ -63,7 +63,20 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     final index = _products.indexWhere((p) => p.id == event.product.id);
     if (index != -1) {
       _products[index] = event.product;
-      emit(CartState.loaded(List.from(_products)));
+      emit(CartState.loaded(_getProducts(),getTotalPrice()));
     }
+  }
+
+  List<Products> _getProducts()  {
+    return List.from(_products);
+  }
+
+  bool containsInCart(Products product) {
+    return _products.contains(product);
+
+  }
+
+  double getTotalPrice() {
+    return _products.fold(0.0, (sum, product) => sum + product.price);
   }
 }
